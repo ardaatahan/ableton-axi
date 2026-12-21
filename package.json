@@ -1,0 +1,34 @@
+{
+  "name": "ableton-axi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AXI-compliant CLI for Ableton Live through the AbletonMCP Remote Script: token-efficient TOON access to the session, transport, tracks, clips, devices, browser and arrangement, with no MCP server in between.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "keywords": ["ableton", "live", "cli", "axi", "agent", "mcp"],
+  "bin": {
+    "ableton-axi": "bin/ableton-axi.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "skills",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "pretest": "npm run build",
+    "test": "vitest run",
+    "skill:gen": "node scripts/gen-skill.mjs",
+    "skill:check": "node scripts/gen-skill.mjs --check"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
