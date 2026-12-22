@@ -6,7 +6,7 @@ This file is the project's committed home for project-intrinsic agent knowledge:
 
 ## Architecture
 
-`ableton-axi` is a zero-runtime-dependency AXI CLI for Ableton Live. It talks straight to the AbletonMCP Remote Script (from github.com/ahujasid/ableton-mcp), which runs inside Live and listens on `127.0.0.1:9877`; there is no MCP server in between. `src/ableton/client.ts` is the socket client: one JSON request, one JSON response, no delimiter (a response is complete when it parses). Commands are data: `src/commands/live.ts` lists one `LiveCommand` per ableton-mcp tool (its `mcpTool` and the Remote Script command it sends), and `src/commands/define.ts` turns each into a CLI command with help, flags and rendering. `call` sends any Remote Script command directly.
+`ableton-axi` is a zero-runtime-dependency AXI CLI for Ableton Live. It talks straight to the AbletonMCP Remote Script (from github.com/ahujasid/ableton-mcp), which runs inside Live and listens on `127.0.0.1:9877`; there is no MCP server in between. `src/ableton/client.ts` is the socket client: one JSON request, one JSON response, no delimiter (a response is complete when it parses). Commands are data: `src/commands/live.ts` lists one `LiveCommand` per ableton-mcp tool (its `mcpTool` and the Remote Script command it sends), and `src/commands/define.ts` turns each into a CLI command with help, flags and rendering. `call` sends any Remote Script command directly. `src/output/toon.ts` is the only place values become TOON; it follows the TOON spec's quoting rules, and `test/toon.property.test.ts` checks it against the reference decoder.
 
 ## Remote Script version
 
@@ -18,7 +18,7 @@ The command list and parameter names follow Remote Script `1.9.0` (`SCRIPT_VERSI
 
 ## Gate
 
-`npm test` (builds first), then `npm run skill:check`. Regenerate `skills/ableton-axi/SKILL.md` with `npm run skill:gen` whenever a command, summary or convention changes.
+`npm test` (builds first), then `npm run skill:check`; `.github/workflows/ci.yml` runs both on macOS, Windows and Linux. A change to `SKILL.md` or the home view changes the counts in README's Token use section. Regenerate `skills/ableton-axi/SKILL.md` with `npm run skill:gen` whenever a command, summary or convention changes.
 
 ## Maintaining this file
 
