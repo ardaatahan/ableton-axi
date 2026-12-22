@@ -133,6 +133,8 @@ describe("--fields", () => {
     live = await startFakeLive({ create_midi_track: ok("create_midi_track") });
     const r = await runCli(live.port, "track", "create-midi", "--fields", "index");
     expect(r.status).toBe(2);
+    const escape = await runCli(live.port, "call", "create_midi_track", "--writes", "--fields", "index");
+    expect(escape.status).toBe(2);
     expect(live.received).toEqual([]);
   });
 });

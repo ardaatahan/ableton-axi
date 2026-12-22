@@ -31,6 +31,7 @@ export const call: CommandModule = {
     const raw = parsed.flags["params"];
     const params = typeof raw === "string" ? parseValue(raw, "json", "--params") : {};
     if (!params || typeof params !== "object" || Array.isArray(params)) throw new UsageError("--params must be a JSON object", `e.g. --params '{"track_index":0}'`);
+    if (parsed.flags["writes"] && out.fields) throw new UsageError("--fields cannot be used with --writes", "drop --fields; the answer to a write is short");
     let result: unknown;
     try {
       result = await sendOnce(command, params as Record<string, unknown>, { writes: Boolean(parsed.flags["writes"]) });
