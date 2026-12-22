@@ -14,7 +14,7 @@ The command list and parameter names follow Remote Script `1.9.0` (`SCRIPT_VERSI
 
 ## Tests
 
-`test/support/fake-live.ts` stands in for the Remote Script socket and answers from `test/fixtures/live/*.json`, which are results recorded from a real Live session with `ableton-axi <command> --json`. Re-record them from Live rather than editing them by hand. The CLI is spawned with async `spawn()`, never `spawnSync()`: a synchronous spawn blocks the test process's event loop, and with it the fake server the CLI is talking to.
+`test/support/fake-live.ts` stands in for the Remote Script socket and answers from `test/fixtures/live/*.json`, which are results recorded from a real Live session with `ableton-axi <command> --json`; `error-*.json` hold Live's whole error response as it came off the socket. Re-record them from Live rather than editing them by hand. The CLI is spawned with async `spawn()`, never `spawnSync()`: a synchronous spawn blocks the test process's event loop, and with it the fake server the CLI is talking to.
 
 ## Gate
 
