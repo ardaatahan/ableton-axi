@@ -1,0 +1,9 @@
+{
+  "status": "error",
+  "message": "No clip in slot",
+  "error": {
+    "code": "execution_failed",
+    "command": "get_clip_notes",
+    "details": {}
+  }
+}

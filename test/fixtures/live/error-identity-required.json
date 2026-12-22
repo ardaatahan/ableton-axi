@@ -1,0 +1,9 @@
+{
+  "status": "error",
+  "message": "Read the target identity before this operation",
+  "error": {
+    "code": "identity_required",
+    "command": "set_track_mixer",
+    "details": {}
+  }
+}

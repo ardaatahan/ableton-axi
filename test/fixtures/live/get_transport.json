@@ -1,0 +1,29 @@
+{
+  "supported_settings": [
+    "tempo",
+    "signature_numerator",
+    "signature_denominator",
+    "metronome",
+    "overdub",
+    "arrangement_overdub",
+    "groove_amount",
+    "swing_amount",
+    "root_note",
+    "scale_mode"
+  ],
+  "tempo": 124,
+  "signature_numerator": 4,
+  "signature_denominator": 4,
+  "metronome": false,
+  "overdub": false,
+  "arrangement_overdub": false,
+  "groove_amount": 0,
+  "swing_amount": 0,
+  "root_note": 0,
+  "scale_mode": true,
+  "is_playing": false,
+  "current_song_time": 6.569244444444444,
+  "loop": false,
+  "loop_start": 8,
+  "loop_length": 16
+}

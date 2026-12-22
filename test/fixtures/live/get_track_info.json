@@ -1,0 +1,64 @@
+{
+  "index": 4,
+  "name": "5-MIDI",
+  "is_audio_track": false,
+  "is_midi_track": true,
+  "mute": false,
+  "solo": false,
+  "arm": false,
+  "volume": 0.8500000238418579,
+  "panning": 0,
+  "clip_slots": [
+    {
+      "index": 0,
+      "has_clip": true,
+      "clip": {
+        "name": "",
+        "length": 4,
+        "is_playing": false,
+        "is_recording": false,
+        "midi_clip_type": null,
+        "notes_may_not_match_ui": false
+      }
+    },
+    {
+      "index": 1,
+      "has_clip": false,
+      "clip": null
+    },
+    {
+      "index": 2,
+      "has_clip": false,
+      "clip": null
+    },
+    {
+      "index": 3,
+      "has_clip": false,
+      "clip": null
+    },
+    {
+      "index": 4,
+      "has_clip": false,
+      "clip": null
+    },
+    {
+      "index": 5,
+      "has_clip": false,
+      "clip": null
+    },
+    {
+      "index": 6,
+      "has_clip": false,
+      "clip": null
+    },
+    {
+      "index": 7,
+      "has_clip": false,
+      "clip": null
+    }
+  ],
+  "devices": [],
+  "output_meter_left": null,
+  "output_meter_right": null,
+  "output_meter_level": 0
+}

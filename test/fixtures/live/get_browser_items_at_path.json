@@ -1,0 +1,1039 @@
+{
+  "path": "drums",
+  "name": "Drums",
+  "uri": "query:Drums",
+  "is_folder": true,
+  "is_device": false,
+  "is_loadable": false,
+  "items": [
+    {
+      "name": "Drum Hits",
+      "is_folder": true,
+      "is_device": false,
+      "is_loadable": false,
+      "uri": "query:Drums#Drum%20Hits"
+    },
+    {
+      "name": "Drum Rack",
+      "is_folder": false,
+      "is_device": true,
+      "is_loadable": true,
+      "uri": "query:Drums#Drum%20Rack"
+    },
+    {
+      "name": "505 Core Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5484"
+    },
+    {
+      "name": "606 Core Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5485"
+    },
+    {
+      "name": "707 Core Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5486"
+    },
+    {
+      "name": "808 Core Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5487"
+    },
+    {
+      "name": "909 Core Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5488"
+    },
+    {
+      "name": "Acuff Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5494"
+    },
+    {
+      "name": "AG Techno Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5432"
+    },
+    {
+      "name": "Ahlimba Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5495"
+    },
+    {
+      "name": "Akustichord Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5361"
+    },
+    {
+      "name": "Alert Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5362"
+    },
+    {
+      "name": "Atom Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5363"
+    },
+    {
+      "name": "Battu Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5364"
+    },
+    {
+      "name": "Beard Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5365"
+    },
+    {
+      "name": "Beastly Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5434"
+    },
+    {
+      "name": "Bimini 828 Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5366"
+    },
+    {
+      "name": "Bird Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5367"
+    },
+    {
+      "name": "BNYX Boot Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5433"
+    },
+    {
+      "name": "Boom Bap Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5368"
+    },
+    {
+      "name": "Borja Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5435"
+    },
+    {
+      "name": "C78 Core Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5489"
+    },
+    {
+      "name": "Cage Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5369"
+    },
+    {
+      "name": "Caption Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5436"
+    },
+    {
+      "name": "Cardboard Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5437"
+    },
+    {
+      "name": "Cashon Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5438"
+    },
+    {
+      "name": "Cheetah Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5439"
+    },
+    {
+      "name": "Chicago Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5440"
+    },
+    {
+      "name": "Chromatone Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5370"
+    },
+    {
+      "name": "Citizen Drop Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5441"
+    },
+    {
+      "name": "Clint West Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5371"
+    },
+    {
+      "name": "Clockwork Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5442"
+    },
+    {
+      "name": "Coma Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5372"
+    },
+    {
+      "name": "Combine Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5373"
+    },
+    {
+      "name": "Control Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5443"
+    },
+    {
+      "name": "Coral Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5374"
+    },
+    {
+      "name": "Cortex Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5444"
+    },
+    {
+      "name": "Corvaire Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5496"
+    },
+    {
+      "name": "Count In Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5375"
+    },
+    {
+      "name": "Crisp Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5445"
+    },
+    {
+      "name": "Crushed Ice Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5446"
+    },
+    {
+      "name": "Crystal Clear Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5376"
+    },
+    {
+      "name": "Cutlass Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5377"
+    },
+    {
+      "name": "Dancehall 80s Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5448"
+    },
+    {
+      "name": "Datai Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5449"
+    },
+    {
+      "name": "DECAP DTK 1 Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5378"
+    },
+    {
+      "name": "DECAP DTK 2 Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5379"
+    },
+    {
+      "name": "DECAP DTK 3 Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5380"
+    },
+    {
+      "name": "DMX Core Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5490"
+    },
+    {
+      "name": "Driller Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5381"
+    },
+    {
+      "name": "Drum Machine Selector Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5357"
+    },
+    {
+      "name": "Dry Session Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5497"
+    },
+    {
+      "name": "DS Drum Rack.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5447"
+    },
+    {
+      "name": "ER Core Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5491"
+    },
+    {
+      "name": "Fabrik Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5382"
+    },
+    {
+      "name": "Feat Pete Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5383"
+    },
+    {
+      "name": "Fixation Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5384"
+    },
+    {
+      "name": "Flares Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5450"
+    },
+    {
+      "name": "Focus Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5385"
+    },
+    {
+      "name": "Formaggio 1 Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5386"
+    },
+    {
+      "name": "Formaggio 2 Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5387"
+    },
+    {
+      "name": "Four AM Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5388"
+    },
+    {
+      "name": "Frantik Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5389"
+    },
+    {
+      "name": "Garage Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5451"
+    },
+    {
+      "name": "Gen Purpose Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5498"
+    },
+    {
+      "name": "Glas Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5452"
+    },
+    {
+      "name": "Glide Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5499"
+    },
+    {
+      "name": "Golden Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5390"
+    },
+    {
+      "name": "Grain Slap Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5391"
+    },
+    {
+      "name": "Grit Life Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5453"
+    },
+    {
+      "name": "Halfstep Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5454"
+    },
+    {
+      "name": "Heritage Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5392"
+    },
+    {
+      "name": "Hot Rod Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5455"
+    },
+    {
+      "name": "Ichor Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5456"
+    },
+    {
+      "name": "Ironman Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5393"
+    },
+    {
+      "name": "Jarble Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5457"
+    },
+    {
+      "name": "Kinky Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5458"
+    },
+    {
+      "name": "KUCKA Kit 1.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5394"
+    },
+    {
+      "name": "KUCKA Kit 2.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5395"
+    },
+    {
+      "name": "Late Nite Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5459"
+    },
+    {
+      "name": "Lay Down Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5460"
+    },
+    {
+      "name": "LD Core Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5492"
+    },
+    {
+      "name": "LDre Cafe Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5396"
+    },
+    {
+      "name": "LDre Cozy Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5397"
+    },
+    {
+      "name": "LDre Mellow Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5398"
+    },
+    {
+      "name": "Lo-Fi Tech Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5461"
+    },
+    {
+      "name": "Loaded Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5399"
+    },
+    {
+      "name": "Lunacy Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5400"
+    },
+    {
+      "name": "Lycra Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5462"
+    },
+    {
+      "name": "Mad Mollusc Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5468"
+    },
+    {
+      "name": "Mad Skill Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5469"
+    },
+    {
+      "name": "Melt Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5470"
+    },
+    {
+      "name": "Morning Driver Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5403"
+    },
+    {
+      "name": "MPE Analog Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5463"
+    },
+    {
+      "name": "MPE Baker Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5401"
+    },
+    {
+      "name": "MPE Butta Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5402"
+    },
+    {
+      "name": "MPE Chrome Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5464"
+    },
+    {
+      "name": "MPE Hyper Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5465"
+    },
+    {
+      "name": "MPE Meld Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5466"
+    },
+    {
+      "name": "MPE Synth Lab Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5467"
+    },
+    {
+      "name": "Mt Dill Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5471"
+    },
+    {
+      "name": "Oracle Cohiba Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5404"
+    },
+    {
+      "name": "Oracle Dirty Work Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5405"
+    },
+    {
+      "name": "Oracle Electric Flankers Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5406"
+    },
+    {
+      "name": "Oracle Halo Dust Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5407"
+    },
+    {
+      "name": "Patience Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5408"
+    },
+    {
+      "name": "Perc Kitchen Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5500"
+    },
+    {
+      "name": "Perc Tamuz Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5501"
+    },
+    {
+      "name": "Percussion Core Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5502"
+    },
+    {
+      "name": "Percussion Spirit Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5503"
+    },
+    {
+      "name": "Planet Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5472"
+    },
+    {
+      "name": "Plymouth Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5504"
+    },
+    {
+      "name": "Product Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5473"
+    },
+    {
+      "name": "Quark Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5474"
+    },
+    {
+      "name": "Railway Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5409"
+    },
+    {
+      "name": "Rattle Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5410"
+    },
+    {
+      "name": "Reliance Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5411"
+    },
+    {
+      "name": "Riddim Rager Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5412"
+    },
+    {
+      "name": "Rushmore Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5475"
+    },
+    {
+      "name": "Selectah Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5413"
+    },
+    {
+      "name": "Selector Kit Clean.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5358"
+    },
+    {
+      "name": "Selector Kit Warm.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5359"
+    },
+    {
+      "name": "Sensor Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5476"
+    },
+    {
+      "name": "Slackjaw Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5414"
+    },
+    {
+      "name": "Sliced Break.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5415"
+    },
+    {
+      "name": "So Future Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5477"
+    },
+    {
+      "name": "Source Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5416"
+    },
+    {
+      "name": "Stark Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5417"
+    },
+    {
+      "name": "Sticks Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5418"
+    },
+    {
+      "name": "Stratus Rise Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5478"
+    },
+    {
+      "name": "Street Mind Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5419"
+    },
+    {
+      "name": "Strutter Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5420"
+    },
+    {
+      "name": "Subtle Electronics Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5479"
+    },
+    {
+      "name": "Swan Song Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5421"
+    },
+    {
+      "name": "Taka School Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5422"
+    },
+    {
+      "name": "Taka Spike Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5423"
+    },
+    {
+      "name": "Taka Vibe Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5424"
+    },
+    {
+      "name": "Tamuz Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5505"
+    },
+    {
+      "name": "Taxi Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5425"
+    },
+    {
+      "name": "That Feel Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5426"
+    },
+    {
+      "name": "Thicket Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5427"
+    },
+    {
+      "name": "Trancil Exit Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5480"
+    },
+    {
+      "name": "Unseen Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5428"
+    },
+    {
+      "name": "Vibrance Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5429"
+    },
+    {
+      "name": "Viral Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5481"
+    },
+    {
+      "name": "Warehouse Stutter Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5430"
+    },
+    {
+      "name": "Yakiman Kit.adg",
+      "is_folder": false,
+      "is_device": false,
+      "is_loadable": true,
+      "uri": "query:Drums#FileId_5482"
+    }
+  ]
+}

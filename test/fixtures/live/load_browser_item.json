@@ -1,0 +1,10 @@
+{
+  "loaded": true,
+  "settled": true,
+  "item_name": "Operator",
+  "track_name": "Lead",
+  "uri": "query:Synths#Operator",
+  "new_devices": [
+    "Operator"
+  ]
+}
