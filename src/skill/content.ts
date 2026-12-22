@@ -49,7 +49,7 @@ export function offlineHome(binPath: string, reason: string): string {
     commandTable(),
     helpBlock([
       "install the AbletonMCP Remote Script into <User Library>/Remote Scripts/AbletonMCP (see README)",
-      "in Live: Settings > Link, Tempo & MIDI > Control Surface: AbletonMCP, Input/Output: None",
+      "in Live: Settings > Tempo & MIDI (Link, Tempo & MIDI in older Live) > Control Surface: AbletonMCP, Input/Output: None",
       "ableton-axi --help",
     ]),
   ].join("\n");

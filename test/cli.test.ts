@@ -18,7 +18,9 @@ describe("ableton-axi AXI contract", () => {
     const r = await runCli(port);
     expect(r.status).toBe(0);
     expect(r.stdout).toContain("live: not connected");
-    expect(r.stdout).toContain("Control Surface: AbletonMCP");
+    // Live 12.4 moved the Control Surface rows to their own Tempo & MIDI page,
+    // below Link; the older combined page name sent people to the Link page.
+    expect(r.stdout).toContain("Settings > Tempo & MIDI (Link, Tempo & MIDI in older Live) > Control Surface: AbletonMCP");
     expect(r.stdout).toMatch(/^commands\[\d+\]\{command,summary\}:/m);
     expect(r.stderr).toBe("");
   });
@@ -41,7 +43,7 @@ describe("ableton-axi AXI contract", () => {
     const r = await runCli(port, "session", "info");
     expect(r.status).toBe(1);
     expect(r.stdout).toContain(`error: cannot reach Ableton Live on 127.0.0.1:${port}`);
-    expect(r.stdout).toMatch(/suggestion: .*Control Surface/);
+    expect(r.stdout).toMatch(/suggestion: .*Control Surface in Settings > Tempo & MIDI /);
     expect(r.stderr).toBe("");
   });
 });

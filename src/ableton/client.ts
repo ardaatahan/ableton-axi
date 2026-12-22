@@ -35,7 +35,7 @@ export function endpointFromEnv(env: NodeJS.ProcessEnv = process.env): Endpoint 
 export function notReachable(endpoint: Endpoint, detail: string): AxiError {
   return new AxiError(
     `cannot reach Ableton Live on ${endpoint.host}:${endpoint.port} (${detail})`,
-    "open Live and pick AbletonMCP as a Control Surface in Settings > Link, Tempo & MIDI; install the script first if it is not listed (see README)",
+    "open Live and pick AbletonMCP as a Control Surface in Settings > Tempo & MIDI (Link, Tempo & MIDI in older Live); install the script first if it is not listed (see README)",
   );
 }
 
