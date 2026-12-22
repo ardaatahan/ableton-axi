@@ -10,10 +10,16 @@ export function print(text: string): void {
  * anything containing a comma, quote, backslash, or line break is quoted,
  * with quotes doubled (CSV style) and line breaks written as \n / \r
  * escapes. Track, clip and device names in Live can contain any of these.
+ * An empty string is written as "" so it reads differently from a missing
+ * value: Live reports an unsaved set and an unnamed clip with an empty name.
  */
 export function toonValue(value: unknown): string {
   if (value === null || value === undefined) return "";
+  // Live stores most values as 32-bit floats, which arrive as doubles such as
+  // 0.8500000238418579; 7 significant digits is all a float32 holds.
+  if (typeof value === "number" && !Number.isInteger(value)) return String(Number(value.toPrecision(7)));
   const s = String(value);
+  if (s === "") return '""';
   if (!/[,"\r\n\\]/.test(s)) return s;
   const escaped = s
     .replace(/\\/g, "\\\\")
@@ -52,26 +58,4 @@ export function emitBlock(name: string, lines: string[]): string {
 
 export function emitKV(pairs: Array<[string, unknown]>): string {
   return pairs.map(([k, v]) => `${k}: ${toonValue(v)}`.trimEnd()).join("\n");
-}
-
-/**
- * Tolerant TOON parser used by the validator: checks that text is shaped
- * like TOON (top-level `key: value` / `name[N]{f,..}:` headers with indented
- * rows) without enforcing a strict grammar.
- */
-export function parseToon(text: string): { ok: boolean; errorLine?: number } {
-  const lines = text.split("\n");
-  let allowIndent = false;
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i]!;
-    if (!line.trim()) continue;
-    if (/^\s/.test(line)) {
-      if (!allowIndent) return { ok: false, errorLine: i + 1 };
-      continue;
-    }
-    const header = /^[A-Za-z][\w.-]*(\[[^\]]*\])?(\{[^}]*\})?:(\s.*|)$/.test(line);
-    if (!header) return { ok: false, errorLine: i + 1 };
-    allowIndent = true;
-  }
-  return { ok: true };
 }

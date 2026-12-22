@@ -143,3 +143,52 @@ export function renderBrowserTree(r: any): void {
   print(`tree[${r.total_folders ?? lines.length} folders]:`);
   print(lines.join("\n"));
 }
+
+interface DeviceRecord {
+  device_path?: number[];
+  name?: string;
+  class_name?: string;
+  target_id?: string;
+  parameters?: Array<Record<string, unknown>>;
+  parameters_truncated?: boolean;
+  chains?: Array<{ chain_index?: number; name?: string; target_id?: string; devices?: DeviceRecord[] }>;
+  truncated?: boolean;
+}
+
+function flattenDevices(devices: DeviceRecord[], out: DeviceRecord[] = []): DeviceRecord[] {
+  for (const device of devices) {
+    if (device.truncated && !device.device_path) continue;
+    out.push(device);
+    for (const chain of device.chains ?? []) flattenDevices(chain.devices ?? [], out);
+  }
+  return out;
+}
+
+/**
+ * get_device_chain nests racks' chains and every device's 128 parameters.
+ * The default view is one row per device (racks flattened, the path says
+ * where each sits); --full adds each device's parameters with the
+ * parameter_id that 'device set-value' needs.
+ */
+export function renderDeviceChain(r: any, ctx: RenderContext): void {
+  print(emitKV(present([["track_index", r.track_index], ["track_type", r.track_type], ["name", r.name], ["target_id", r.target_id], ["truncated", r.truncated]])));
+  const devices = flattenDevices(Array.isArray(r.devices) ? r.devices : []);
+  const rows = devices.map((d) => ({
+    device_path: (d.device_path ?? []).join(","),
+    name: d.name,
+    class_name: d.class_name,
+    device_id: d.target_id,
+    parameters: (d.parameters ?? []).length,
+    chains: d.chains ? d.chains.length : null,
+  }));
+  table("devices", rows, { ...ctx, out: { ...ctx.out, full: false } }, ["device_path", "name", "class_name", "device_id", "parameters", "chains"], { empty: "devices" });
+  if (!ctx.out.full) return;
+  for (const d of devices) {
+    const params = (d.parameters ?? []).map((p) => ({ parameter_index: p["parameter_index"], name: p["name"], value: p["value"], display: p["display"], parameter_id: p["parameter_id"] }));
+    print(emitList(`parameters.${(d.device_path ?? []).join(".")}`, params, ["parameter_index", "name", "value", "display", "parameter_id"]));
+  }
+  for (const chainHolder of devices.filter((d) => d.chains && d.chains.length > 0)) {
+    const chains = chainHolder.chains!.map((c) => ({ chain_index: c.chain_index, name: c.name, chain_id: c.target_id, devices: (c.devices ?? []).length }));
+    print(emitList(`chains.${(chainHolder.device_path ?? []).join(".")}`, chains, ["chain_index", "name", "chain_id", "devices"]));
+  }
+}

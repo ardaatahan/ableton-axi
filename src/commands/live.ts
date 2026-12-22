@@ -7,10 +7,12 @@ import type { LiveCommand, ParamSpec } from "./define.js";
 import { NOTE_SYNTAX, parseNote, parseValue } from "../ableton/values.js";
 import { UsageError } from "../output/errors.js";
 import { emitKV, print } from "../output/toon.js";
+import { renderObject } from "../output/shape.js";
 import { SCRIPT_VERSION } from "../ableton/client.js";
 import {
   renderBrowserTree,
   renderClipNotes,
+  renderDeviceChain,
   renderDeviceParameters,
   renderNamedList,
   renderSessionInfo,
@@ -109,6 +111,7 @@ export const LIVE_COMMANDS: LiveCommand[] = [
     remote: "get_transport",
     params: [],
     examples: ["ableton-axi transport get"],
+    render: (r, ctx) => renderObject(r, { full: ctx.out.full, omit: ctx.out.full ? [] : ["supported_settings"] }),
   },
   {
     name: "transport set",
@@ -129,6 +132,7 @@ export const LIVE_COMMANDS: LiveCommand[] = [
     ],
     writes: true,
     examples: ["ableton-axi transport set --numerator 3 --denominator 4", "ableton-axi transport set --metronome true --swing 0.2"],
+    render: (r, ctx) => renderObject(r, { full: ctx.out.full, omit: ctx.out.full ? [] : ["supported_settings"] }),
   },
   {
     name: "transport stop-clips",
@@ -239,7 +243,7 @@ export const LIVE_COMMANDS: LiveCommand[] = [
       TARGET_ID,
       EXPECTED_NAME,
       { key: "volume", type: "number", description: "volume in Live parameter units" },
-      { key: "volume_db", type: "string", description: "volume in dB, or 'silence'" },
+      { key: "volume_db", type: "db", description: "volume in dB, or 'silence' / '-inf'" },
       { key: "panning", type: "number", description: "pan, -1..1" },
       { key: "sends", type: "json", description: "send levels by index, e.g. '{\"0\": 0.5}'" },
       { key: "mute", type: "bool", description: "mute" },
@@ -431,7 +435,9 @@ export const LIVE_COMMANDS: LiveCommand[] = [
       if (!rack?.loaded) throw new UsageError(`Live did not load the drum rack '${p["rack_uri"]}'`, "find a rack URI with 'ableton-axi browser search \"drum rack\"'");
       const kits = (await client.send("get_browser_items_at_path", { path: p["kit_path"] })) as any;
       if (kits?.error) throw new UsageError(`loaded the drum rack but found no kits: ${kits.error}`);
-      const kit = (Array.isArray(kits?.items) ? kits.items : []).find((i: any) => i.is_loadable);
+      // A kit folder such as 'drums' lists the empty Drum Rack first; loading it
+      // again adds no kit and Live never reports the load as finished.
+      const kit = (Array.isArray(kits?.items) ? kits.items : []).find((i: any) => i.is_loadable && i.uri !== p["rack_uri"]);
       if (!kit) throw new UsageError(`loaded the drum rack but no loadable kit is at '${p["kit_path"]}'`, `list it with 'ableton-axi browser items ${p["kit_path"]}'`);
       await client.send("load_browser_item", { track_index: p["track_index"], item_uri: kit.uri }, { writes: true });
       return { rack_loaded: true, kit: kit.name, kit_uri: kit.uri, track_index: p["track_index"] };
@@ -467,7 +473,12 @@ export const LIVE_COMMANDS: LiveCommand[] = [
     mcpTool: "get_device_chain",
     remote: "get_device_chain",
     params: [{ ...TRACK, optional: true, description: "track index (default 0)" }, TRACK_TYPE],
-    examples: ["ableton-axi device chain 0", "ableton-axi device chain --type master"],
+    examples: ["ableton-axi device chain 0", "ableton-axi device chain 0 --full", "ableton-axi device chain --type master"],
+    render: renderDeviceChain,
+    next: (p, r) =>
+      Array.isArray(r?.devices) && r.devices.length > 0
+        ? [`ableton-axi device chain ${p["track_index"] ?? 0} --full`]
+        : [`ableton-axi device load ${p["track_index"] ?? 0} <uri>`],
   },
   {
     name: "device set-value",
@@ -579,9 +590,15 @@ export const LIVE_COMMANDS: LiveCommand[] = [
       { key: "max_depth", type: "int", description: "0..12 (default 12)" },
       { key: "max_ms", type: "number", description: "time budget in ms, 10..5000 (default 2000)" },
     ],
-    examples: ['ableton-axi browser search "Operator" --category instruments'],
+    examples: ['ableton-axi browser search "Operator" --category instruments --max-depth 1'],
     render: renderNamedList("results", ["name", "path", "is_loadable", "uri"]),
-    next: () => ["ableton-axi device load <track> <uri>"],
+    // Live walks the browser depth-first at a few hundred items per second, so
+    // a deep search often stops at its time budget before reaching top-level
+    // devices; a shallow search in one category finds them at once.
+    next: (p, r) =>
+      Array.isArray(r?.results) && r.results.length > 0
+        ? ["ableton-axi device load <track> <uri>"]
+        : [`ableton-axi browser search ${JSON.stringify(String(p["query"]))} --category ${p["category"] ?? "instruments"} --max-depth 1`, "ableton-axi browser tree --category instruments"],
   },
 
   // ── arrangement ─────────────────────────────────────────────────────────

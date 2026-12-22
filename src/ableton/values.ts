@@ -4,7 +4,7 @@
 
 import { UsageError } from "../output/errors.js";
 
-export type ParamType = "int" | "number" | "string" | "bool" | "json" | "int-list";
+export type ParamType = "int" | "number" | "db" | "string" | "bool" | "json" | "int-list";
 
 export function parseValue(raw: string, type: ParamType, label: string): unknown {
   switch (type) {
@@ -16,6 +16,11 @@ export function parseValue(raw: string, type: ParamType, label: string): unknown
       const n = Number(raw);
       if (raw.trim() === "" || !Number.isFinite(n)) throw new UsageError(`${label} must be a number, got '${raw}'`);
       return n;
+    }
+    case "db": {
+      // The Remote Script takes a number of dB, or the words for the bottom of the fader.
+      if (raw === "-inf" || raw === "silence") return raw;
+      return parseValue(raw, "number", label);
     }
     case "bool": {
       if (raw !== "true" && raw !== "false") throw new UsageError(`${label} must be true or false, got '${raw}'`);

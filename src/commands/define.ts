@@ -6,7 +6,7 @@ import type { CommandModule } from "../cli/router.js";
 import type { ArgSpec, FlagSpec } from "../cli/spec.js";
 import type { Parsed } from "../cli/args.js";
 import { OUTPUT_FLAGS, parseOutputFlags, type OutputOptions } from "../cli/flags.js";
-import { AbletonClient } from "../ableton/client.js";
+import { AbletonClient, LiveCommandError } from "../ableton/client.js";
 import { parseValue, type ParamType } from "../ableton/values.js";
 import { UsageError } from "../output/errors.js";
 import { renderJson, renderObject } from "../output/shape.js";
@@ -88,6 +88,42 @@ export function buildParams(def: LiveCommand, parsed: Parsed): Record<string, un
   return params;
 }
 
+// Where each identity a guarded write asks for comes from.
+const IDENTITY_READS: Record<string, (track: unknown) => string> = {
+  target_id: (t) => `ableton-axi track identity ${t}`,
+  device_id: (t) => `ableton-axi device chain ${t}`,
+  parameter_id: (t) => `ableton-axi device chain ${t}`,
+  chain_id: (t) => `ableton-axi device rack ${t}`,
+  clip_id: (t) => `ableton-axi track identity ${t} --slot <slot>`,
+  destination_slot_id: (t) => `ableton-axi track identity ${t} --slot <slot>`,
+  cue_id: () => "ableton-axi arrangement locators",
+  scene_id: () => "ableton-axi structure get",
+};
+
+function suggestionFor(def: LiveCommand, params: Record<string, unknown>, err: LiveCommandError): string {
+  const code = (err.details as { code?: string } | undefined)?.code;
+  const track = params["track_index"] ?? 0;
+  if (code === "stale_target") return "the target changed since it was read; read its identity again and retry";
+  if (code === "safety_refused")
+    return "the Remote Script's safety settings refuse this (deleting is off by default); they live in ~/.config/ableton-mcp/safety.json, e.g. {\"allow\": {\"delete\": true}}";
+  if (/stop playback/i.test(err.message)) return "run 'ableton-axi transport stop' first (firing a clip starts the transport)";
+  if (code === "identity_required") {
+    const action = typeof params["action"] === "string" ? params["action"] : "";
+    // structure edit carries every identity flag; each action needs only its own.
+    const relevant = (key: string) =>
+      !action ||
+      (key === "scene_id" ? action.includes("scene") : key === "clip_id" ? action.includes("clip") : key === "destination_slot_id" ? action === "duplicate_clip" : true);
+    const missing = def.params.filter((p) => p.key in IDENTITY_READS && params[p.key] === undefined && relevant(p.key));
+    if (missing.length > 0) {
+      const reads = [...new Set(missing.map((p) => IDENTITY_READS[p.key]!(track)))];
+      return `pass ${missing.map((p) => `--${flagName(p)}`).join(", ")} from a fresh read: ${reads.join(" / ")}`;
+    }
+  }
+  return typeof params["track_index"] === "number"
+    ? `'ableton-axi track info ${track}' shows that track's clips and devices`
+    : `'ableton-axi ${def.name} --help' shows the arguments`;
+}
+
 export function toModule(def: LiveCommand): CommandModule {
   const args: ArgSpec[] = def.params
     .filter((p) => p.positional)
@@ -107,6 +143,9 @@ export function toModule(def: LiveCommand): CommandModule {
       let result: unknown;
       try {
         result = def.execute ? await def.execute(client, params) : await client.send(def.remote, params, { writes: def.writes });
+      } catch (err) {
+        if (err instanceof LiveCommandError && !err.suggestion) err.suggestion = suggestionFor(def, params, err);
+        throw err;
       } finally {
         client.close();
       }
@@ -115,7 +154,7 @@ export function toModule(def: LiveCommand): CommandModule {
         return 0;
       }
       if (def.render) def.render(result, { out, params });
-      else renderObject(result, { full: out.full });
+      else renderObject(result, { full: out.full, fields: out.fields });
       if (!out.quiet && def.next) {
         const hints = def.next(params, result);
         if (hints.length > 0) print(helpBlock(hints));

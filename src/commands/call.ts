@@ -4,7 +4,7 @@
 
 import type { CommandModule } from "../cli/router.js";
 import { OUTPUT_FLAGS, parseOutputFlags } from "../cli/flags.js";
-import { sendOnce } from "../ableton/client.js";
+import { LiveCommandError, sendOnce } from "../ableton/client.js";
 import { parseValue } from "../ableton/values.js";
 import { UsageError } from "../output/errors.js";
 import { renderJson, renderObject } from "../output/shape.js";
@@ -30,9 +30,15 @@ export const call: CommandModule = {
     const raw = parsed.flags["params"];
     const params = typeof raw === "string" ? parseValue(raw, "json", "--params") : {};
     if (!params || typeof params !== "object" || Array.isArray(params)) throw new UsageError("--params must be a JSON object", `e.g. --params '{"track_index":0}'`);
-    const result = await sendOnce(command, params as Record<string, unknown>, { writes: Boolean(parsed.flags["writes"]) });
+    let result: unknown;
+    try {
+      result = await sendOnce(command, params as Record<string, unknown>, { writes: Boolean(parsed.flags["writes"]) });
+    } catch (err) {
+      if (err instanceof LiveCommandError && !err.suggestion) err.suggestion = "'ableton-axi commands' lists what the running script accepts; the message comes from the Remote Script";
+      throw err;
+    }
     if (out.json) renderJson(result);
-    else renderObject(result, { full: out.full });
+    else renderObject(result, { full: out.full, fields: out.fields });
     return 0;
   },
 };
