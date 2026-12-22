@@ -13,7 +13,7 @@ export interface Received {
   params: Record<string, unknown>;
 }
 
-export type Reply = { status: "success"; result: unknown } | { status: "error"; message: string };
+export type Reply = { status: "success"; result: unknown } | { status: "error"; message: string } | "hang-up";
 
 export interface FakeLive {
   port: number;
@@ -41,7 +41,8 @@ export async function startFakeLive(replies: Record<string, Reply>): Promise<Fak
       buffer = "";
       received.push({ type: request.type, params: request.params ?? {} });
       const reply = replies[request.type] ?? { status: "error", message: `Unknown command: ${request.type}` };
-      socket.write(JSON.stringify(reply));
+      if (reply === "hang-up") socket.destroy();
+      else socket.write(JSON.stringify(reply));
     });
     socket.on("error", () => {});
   });
@@ -72,7 +73,7 @@ export interface RunResult {
 
 // Asynchronous on purpose: a synchronous spawn would block this process's
 // event loop, and with it the fake Live server the CLI is talking to.
-export function runCli(port: number, ...args: string[]): Promise<RunResult> {
+export function runCli(port: number | string, ...args: string[]): Promise<RunResult> {
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [bin, ...args], {
       env: { ...process.env, ABLETON_HOST: "127.0.0.1", ABLETON_PORT: String(port) },

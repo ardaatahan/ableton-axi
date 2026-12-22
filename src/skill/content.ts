@@ -3,20 +3,31 @@
 // (src/commands/home.ts) adds the current session on top of this.
 
 import { homedir } from "node:os";
-import { emitList } from "../output/toon.js";
+import { emitKV, emitList } from "../output/toon.js";
 import { helpBlock } from "../output/suggest.js";
 import { LIVE_COMMANDS } from "../commands/live.js";
 import { usageLine } from "../commands/define.js";
 import { NOTE_SYNTAX } from "../ableton/values.js";
+import { SCRIPT_VERSION } from "../ableton/client.js";
 
 export const DESCRIPTION =
-  "AXI CLI for Ableton Live through the AbletonMCP Remote Script - token-efficient TOON access to the session, transport, tracks, clips, notes, devices, browser and arrangement, with no MCP server in between.";
+  "Read and control an open Ableton Live set - transport, tracks, clips, MIDI notes, devices, browser and arrangement - through the AbletonMCP Remote Script, with no MCP server in between.";
+
+const REPOSITORY = "https://github.com/ardaatahan/ableton-axi";
 
 export const SPEC_VERSION = "axi/1.0-2026-07";
 
 export function collapseHome(path: string): string {
   const home = homedir();
   return path.startsWith(home) ? "~" + path.slice(home.length) : path;
+}
+
+/** The lines that open every home view: which binary ran, and what it is for. */
+export function identity(binPath: string): Array<[string, unknown]> {
+  return [
+    ["bin", collapseHome(binPath)],
+    ["description", DESCRIPTION],
+  ];
 }
 
 export const COMMANDS: Array<{ command: string; summary: string }> = [
@@ -29,7 +40,7 @@ export const CONVENTIONS = [
   "indices are 0-based: track, slot (Session clip slot), device; times are in beats",
   `notes: ${NOTE_SYNTAX}, e.g. 60:0:1:100; velocity defaults to 100`,
   "guarded writes (set-mixer, set-routing, set-value, structure edit, ...) need --target-id from a read",
-  "output is TOON; --json raw result, --quiet no hints, --fields a,b list columns, --full untruncated",
+  "output is TOON; --json raw result, --quiet no hints, --full untruncated; list reads take --fields a,b",
   "exit codes: 0 ok, 1 error (Live refused or unreachable), 2 usage error",
 ];
 
@@ -44,8 +55,7 @@ export function conventionsBlock(): string {
 /** Shown when Live cannot be reached: what to do first, then everything else. */
 export function offlineHome(binPath: string, reason: string): string {
   return [
-    `ableton-axi: ${collapseHome(binPath)} - ${DESCRIPTION}`,
-    `live: not connected (${reason})`,
+    emitKV([...identity(binPath), ["live", `not connected (${reason})`]]),
     commandTable(),
     helpBlock([
       "install the AbletonMCP Remote Script into <User Library>/Remote Scripts/AbletonMCP (see README)",
@@ -59,13 +69,13 @@ export function rootHelpText(): string {
   const flags = emitList(
     "flags",
     [
-      { flag: "--help", default: "", description: "show help for any command" },
-      { flag: "--version", default: "", description: "print the tool version" },
+      { flag: "--help", description: "show help for any command" },
+      { flag: "--version", description: "print the tool version (also -v, -V)" },
     ],
-    ["flag", "default", "description"],
+    ["flag", "description"],
   );
   return [
-    `ableton-axi: ${DESCRIPTION}`,
+    emitKV([["description", DESCRIPTION]]),
     commandTable(),
     flags,
     conventionsBlock(),
@@ -80,11 +90,14 @@ export function rootHelpText(): string {
 }
 
 export function renderSkill(): string {
-  const frontmatter = ["---", "name: ableton-axi", `description: "${DESCRIPTION.replace(/"/g, "'")}"`, "---"].join("\n");
+  const trigger = `${DESCRIPTION} Use when asked to look at, play, write or change music in Ableton Live.`;
+  const frontmatter = ["---", "name: ableton-axi", `description: "${trigger}"`, "---"].join("\n");
   const body = [
     "# ableton-axi",
     "",
-    `${DESCRIPTION} Built against AXI spec ${SPEC_VERSION} and AbletonMCP Remote Script 1.9.0. Live must be running with AbletonMCP selected as a Control Surface.`,
+    `${DESCRIPTION} Built against AXI spec ${SPEC_VERSION} and AbletonMCP Remote Script ${SCRIPT_VERSION}. Live must be running with AbletonMCP selected as a Control Surface.`,
+    "",
+    `If \`ableton-axi\` is not on the PATH, install it from ${REPOSITORY} (its README has the steps). It is not on npm, so never run it with \`npx\`.`,
     "",
     "```",
     commandTable(),

@@ -1,20 +1,10 @@
-import { readFileSync } from "node:fs";
 import type { CommandModule } from "../cli/router.js";
 import { emitKV, print } from "../output/toon.js";
 import { helpBlock } from "../output/suggest.js";
 import { AxiError } from "../output/errors.js";
 import { AbletonClient } from "../ableton/client.js";
-import { commandTable, offlineHome, rootHelpText } from "../skill/content.js";
-
-/** The package manifest is the only source of truth for the version. */
-function toolVersion(): string {
-  try {
-    const manifest = JSON.parse(readFileSync(new URL("../../package.json", import.meta.url), "utf8"));
-    return String(manifest.version ?? "unknown");
-  } catch {
-    return "unknown";
-  }
-}
+import { commandTable, identity, offlineHome, rootHelpText } from "../skill/content.js";
+import { VERSION } from "../version.js";
 
 export const homeCommand: CommandModule = {
   spec: {
@@ -25,7 +15,7 @@ export const homeCommand: CommandModule = {
   },
   async run(parsed) {
     if (parsed.flags["version"]) {
-      print(`ableton-axi: ${toolVersion()}`);
+      print(VERSION);
       return 0;
     }
     const client = new AbletonClient();
@@ -34,6 +24,7 @@ export const homeCommand: CommandModule = {
       const script = (await client.send("get_script_info")) as any;
       print(
         emitKV([
+          ...identity(process.argv[1] ?? "ableton-axi"),
           ["live", `connected (${client.endpoint.host}:${client.endpoint.port}, script ${script?.script_version ?? "unknown"})`],
           ["set", info.name],
           ["tempo", info.tempo],

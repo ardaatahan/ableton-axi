@@ -1,5 +1,4 @@
-// The brief asks for an axi version that covers the same commands as
-// ableton-mcp. Every tool the MCP server lists must map to exactly one
+// ableton-axi covers the same commands as ableton-mcp. Every tool the MCP server lists must map to exactly one
 // ableton-axi command, except the ten that never reach Live, which README.md
 // names with the reason each is left out.
 

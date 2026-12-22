@@ -1,12 +1,11 @@
 // Per-subcommand --help rendered from CommandSpec (AXI principle 10).
 
 import type { CommandSpec } from "./spec.js";
-import { emitBlock, emitList } from "../output/toon.js";
+import { emitBlock, emitKV, emitList } from "../output/toon.js";
 
 export function renderHelp(tool: string, spec: CommandSpec): string {
   const parts: string[] = [];
-  parts.push(`command: ${[tool, spec.name].filter(Boolean).join(" ")}`);
-  parts.push(`summary: ${spec.summary}`);
+  parts.push(emitKV([["command", [tool, spec.name].filter(Boolean).join(" ")], ["summary", spec.summary]]));
 
   const args = spec.args ?? [];
   if (args.length > 0) {
@@ -25,13 +24,14 @@ export function renderHelp(tool: string, spec: CommandSpec): string {
 
   const flagRows = spec.flags.map((f) => ({
     flag: `--${f.name}`,
-    default: f.default === undefined ? "" : String(f.default),
+    default: f.default === undefined ? null : String(f.default),
     description: f.values
       ? `${f.description} (${f.values.join("|")})`
       : f.description,
   }));
-  flagRows.push({ flag: "--help", default: "", description: "show this help" });
-  parts.push(emitList("flags", flagRows, ["flag", "default", "description"]));
+  flagRows.push({ flag: "--help", default: null, description: "show this help" });
+  const columns = flagRows.some((f) => f.default !== null) ? ["flag", "default", "description"] : ["flag", "description"];
+  parts.push(emitList("flags", flagRows, columns));
 
   if (spec.examples.length > 0) {
     parts.push(emitBlock("examples", spec.examples));

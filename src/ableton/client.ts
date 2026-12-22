@@ -6,7 +6,7 @@
 // received so far parse as JSON.
 
 import { Socket } from "node:net";
-import { AxiError } from "../output/errors.js";
+import { AxiError, UsageError } from "../output/errors.js";
 
 export const DEFAULT_HOST = "127.0.0.1";
 export const DEFAULT_PORT = 9877;
@@ -28,8 +28,11 @@ export interface Endpoint {
 }
 
 export function endpointFromEnv(env: NodeJS.ProcessEnv = process.env): Endpoint {
-  const port = Number(env["ABLETON_PORT"] ?? DEFAULT_PORT);
-  return { host: env["ABLETON_HOST"] || DEFAULT_HOST, port: Number.isInteger(port) && port > 0 ? port : DEFAULT_PORT };
+  const port = Number(env["ABLETON_PORT"] || DEFAULT_PORT);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    throw new UsageError(`ABLETON_PORT must be a port number, got '${env["ABLETON_PORT"]}'`, `unset it to use the default, ${DEFAULT_PORT}`);
+  }
+  return { host: env["ABLETON_HOST"] || DEFAULT_HOST, port };
 }
 
 export function notReachable(endpoint: Endpoint, detail: string): AxiError {
@@ -89,6 +92,9 @@ export class AbletonClient {
     this.buffer = Buffer.alloc(0);
     const timeoutMs = LONG_TIMEOUT_MS[command] ?? (opts.writes ? WRITE_TIMEOUT_MS : READ_TIMEOUT_MS);
     socket.write(JSON.stringify({ type: command, params }));
+    const recovery = opts.writes
+      ? "the change may or may not have happened: read the state (e.g. 'ableton-axi session info') before repeating it"
+      : "check that Live is responsive, then retry";
 
     const response = await new Promise<Record<string, unknown>>((resolve, reject) => {
       const timer = setTimeout(() => {
@@ -97,9 +103,7 @@ export class AbletonClient {
         reject(
           new AxiError(
             `no answer from Live to ${command} within ${timeoutMs / 1000}s`,
-            opts.writes
-              ? "the change may or may not have happened: read the state (e.g. 'ableton-axi session info') before repeating it"
-              : "check that Live is responsive, then retry",
+            recovery,
           ),
         );
       }, timeoutMs);
@@ -107,7 +111,7 @@ export class AbletonClient {
         if (err) {
           clearTimeout(timer);
           this.waiting = null;
-          reject(new AxiError(`connection to Live lost during ${command}: ${err.message}`, "retry once Live is responsive"));
+          reject(new AxiError(`connection to Live lost during ${command}: ${err.message}`, recovery));
           return;
         }
         let parsed: unknown;

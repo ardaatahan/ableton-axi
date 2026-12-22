@@ -4,7 +4,7 @@
 
 import type { RenderContext } from "./define.js";
 import { emitKV, emitList, print } from "../output/toon.js";
-import { autoFields, pickFields, renderObject, truncateRow } from "../output/shape.js";
+import { autoFields, checkFields, ownFields, pickFields, renderObject, truncateRow } from "../output/shape.js";
 
 /** Drops null/undefined values; Live reports unsupported properties as null. */
 function present(pairs: Array<[string, unknown]>): Array<[string, unknown]> {
@@ -15,14 +15,14 @@ function round(value: unknown, digits = 3): unknown {
   return typeof value === "number" && !Number.isInteger(value) ? Number(value.toFixed(digits)) : value;
 }
 
-export function table(name: string, rows: Array<Record<string, unknown>>, ctx: RenderContext, preferred: string[], opts: { total?: number; empty?: string } = {}): void {
+export function table(name: string, rows: Array<Record<string, unknown>>, ctx: RenderContext, preferred: string[], opts: { empty?: string } = {}): void {
   if (rows.length === 0) {
     print(`${name}: 0 ${opts.empty ?? "found"}`);
     return;
   }
   const shaped = rows.map((r) => truncateRow(r, ctx.out.full));
-  const fields = ctx.out.fields ?? (ctx.out.full ? Object.keys(shaped[0]!) : autoFields(shaped, preferred, preferred.length || 6));
-  print(emitList(name, shaped.map((r) => pickFields(r, fields)), fields, { total: opts.total }));
+  const fields = ownFields(ctx.out.fields, shaped) ?? (ctx.out.full ? Object.keys(shaped[0]!) : autoFields(shaped, preferred, preferred.length || 6));
+  print(emitList(name, shaped.map((r) => pickFields(r, fields)), fields));
 }
 
 export function renderSessionInfo(r: any): void {
@@ -50,6 +50,12 @@ export function renderSessionInfo(r: any): void {
 }
 
 export function renderTrackInfo(r: any, ctx: RenderContext): void {
+  const slots: any[] = Array.isArray(r.clip_slots) ? r.clip_slots : [];
+  const clips = slots
+    .filter((s) => s.has_clip && s.clip)
+    .map((s) => ({ slot: s.index, name: s.clip.name, length: round(s.clip.length), is_playing: s.clip.is_playing, midi_clip_type: s.clip.midi_clip_type }));
+  const devices = Array.isArray(r.devices) ? r.devices : [];
+  checkFields(ctx.out.fields, [clips, devices]);
   print(
     emitKV(
       present([
@@ -65,21 +71,21 @@ export function renderTrackInfo(r: any, ctx: RenderContext): void {
       ]),
     ),
   );
-  const slots: any[] = Array.isArray(r.clip_slots) ? r.clip_slots : [];
-  const clips = slots
-    .filter((s) => s.has_clip && s.clip)
-    .map((s) => ({ slot: s.index, name: s.clip.name, length: round(s.clip.length), is_playing: s.clip.is_playing, midi_clip_type: s.clip.midi_clip_type }));
-  table("clips", clips, ctx, ["slot", "name", "length", "is_playing"], { total: undefined, empty: `clips in ${slots.length} slots` });
+  table("clips", clips, ctx, ["slot", "name", "length", "is_playing"], { empty: `clips in ${slots.length} slots` });
   if (clips.length > 0) print(`slots: ${slots.length}`);
-  table("devices", Array.isArray(r.devices) ? r.devices : [], ctx, ["index", "name", "class_name", "type"], { empty: "devices" });
+  table("devices", devices, ctx, ["index", "name", "class_name", "type"], { empty: "devices" });
 }
 
 export function renderTracksOverview(r: any, ctx: RenderContext): void {
+  const tracks = Array.isArray(r.tracks) ? r.tracks : [];
+  checkFields(ctx.out.fields, [tracks]);
   print(emitKV(present([["tempo", round(r.tempo)], ["track_count", r.track_count], ["truncated", r.truncated ? true : null]])));
-  table("tracks", Array.isArray(r.tracks) ? r.tracks : [], ctx, ["track_index", "name", "type", "clips", "devices", "mute", "solo", "arm"], { empty: "tracks" });
+  table("tracks", tracks, ctx, ["track_index", "name", "type", "clips", "devices", "mute", "solo", "arm"], { empty: "tracks" });
 }
 
 export function renderClipNotes(r: any, ctx: RenderContext): void {
+  const notes = (Array.isArray(r.notes) ? r.notes : []).map((n: any) => ({ ...n, start_time: round(n.start_time, 4), duration: round(n.duration, 4) }));
+  checkFields(ctx.out.fields, [notes]);
   print(
     emitKV(
       present([
@@ -91,13 +97,13 @@ export function renderClipNotes(r: any, ctx: RenderContext): void {
       ]),
     ),
   );
-  const notes = (Array.isArray(r.notes) ? r.notes : []).map((n: any) => ({ ...n, start_time: round(n.start_time, 4), duration: round(n.duration, 4) }));
   table("notes", notes, ctx, ["pitch", "start_time", "duration", "velocity", "mute"], { empty: "notes" });
 }
 
 export function renderDeviceParameters(r: any, ctx: RenderContext): void {
   const device = r.device ?? {};
   const params = Array.isArray(device.parameters) ? device.parameters : [];
+  checkFields(ctx.out.fields, [params]);
   const head = Object.fromEntries(Object.entries(device).filter(([k]) => k !== "parameters"));
   renderObject(head, { full: ctx.out.full });
   table(
@@ -112,6 +118,7 @@ export function renderDeviceParameters(r: any, ctx: RenderContext): void {
 export function renderNamedList(key: string, preferred: string[]) {
   return (r: any, ctx: RenderContext): void => {
     const rows = Array.isArray(r?.[key]) ? r[key] : [];
+    checkFields(ctx.out.fields, [rows]);
     const rest = Object.fromEntries(Object.entries(r ?? {}).filter(([k]) => k !== key));
     if (Object.keys(rest).length > 0) renderObject(rest, { full: ctx.out.full });
     table(key, rows, ctx, preferred, { empty: key });
@@ -171,7 +178,6 @@ function flattenDevices(devices: DeviceRecord[], out: DeviceRecord[] = []): Devi
  * parameter_id that 'device set-value' needs.
  */
 export function renderDeviceChain(r: any, ctx: RenderContext): void {
-  print(emitKV(present([["track_index", r.track_index], ["track_type", r.track_type], ["name", r.name], ["target_id", r.target_id], ["truncated", r.truncated]])));
   const devices = flattenDevices(Array.isArray(r.devices) ? r.devices : []);
   const rows = devices.map((d) => ({
     device_path: (d.device_path ?? []).join(","),
@@ -181,6 +187,8 @@ export function renderDeviceChain(r: any, ctx: RenderContext): void {
     parameters: (d.parameters ?? []).length,
     chains: d.chains ? d.chains.length : null,
   }));
+  checkFields(ctx.out.fields, [rows]);
+  print(emitKV(present([["track_index", r.track_index], ["track_type", r.track_type], ["name", r.name], ["target_id", r.target_id], ["truncated", r.truncated]])));
   table("devices", rows, { ...ctx, out: { ...ctx.out, full: false } }, ["device_path", "name", "class_name", "device_id", "parameters", "chains"], { empty: "devices" });
   if (!ctx.out.full) return;
   for (const d of devices) {

@@ -2,10 +2,26 @@
   "name": "ableton-axi",
   "version": "0.1.0",
   "private": true,
-  "description": "AXI-compliant CLI for Ableton Live through the AbletonMCP Remote Script: token-efficient TOON access to the session, transport, tracks, clips, devices, browser and arrangement, with no MCP server in between.",
+  "description": "AXI CLI for Ableton Live: an agent reads and controls the open Live set through ableton-mcp's Remote Script, with compact TOON output and no MCP server in between.",
   "type": "module",
-  "license": "UNLICENSED",
-  "keywords": ["ableton", "live", "cli", "axi", "agent", "mcp"],
+  "license": "MIT",
+  "author": "Arda Atahan Ibis",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ardaatahan/ableton-axi.git"
+  },
+  "homepage": "https://github.com/ardaatahan/ableton-axi#readme",
+  "bugs": {
+    "url": "https://github.com/ardaatahan/ableton-axi/issues"
+  },
+  "keywords": [
+    "ableton",
+    "live",
+    "cli",
+    "axi",
+    "agent",
+    "mcp"
+  ],
   "bin": {
     "ableton-axi": "bin/ableton-axi.js"
   },
@@ -16,10 +32,12 @@
     "bin",
     "dist",
     "skills",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsc",
+    "prepare": "npm run build",
     "typecheck": "tsc --noEmit",
     "pretest": "npm run build",
     "test": "vitest run",
@@ -27,8 +45,9 @@
     "skill:check": "node scripts/gen-skill.mjs --check"
   },
   "devDependencies": {
+    "@toon-format/toon": "^4.4.0",
     "@types/node": "^22.10.0",
     "typescript": "^5.6.0",
-    "vitest": "^2.1.0"
+    "vitest": "^4.1.12"
   }
 }

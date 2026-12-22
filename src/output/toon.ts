@@ -5,46 +5,36 @@ export function print(text: string): void {
   process.stdout.write(text + "\n");
 }
 
-/**
- * Escapes one value so it can never break the one-record-per-line shape:
- * anything containing a comma, quote, backslash, or line break is quoted,
- * with quotes doubled (CSV style) and line breaks written as \n / \r
- * escapes. Track, clip and device names in Live can contain any of these.
- * An empty string is written as "" so it reads differently from a missing
- * value: Live reports an unsaved set and an unnamed clip with an empty name.
- */
+// TOON spec section 7.2: strings that would otherwise read as another type or
+// as structure. Names in Live can be any of these ("808", "true", "-6 dB").
+const READS_AS_OTHER_TYPE = /^(?:true|false|null)$|^[+-]?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?$/;
+const READS_AS_STRUCTURE = /^$|^[ \t]|[ \t]$|^[-#]|[:"\\[\]{},\u0000-\u001f]/;
+
+const ESCAPES: Record<string, string> = { "\\": "\\\\", '"': '\\"', "\n": "\\n", "\r": "\\r", "\t": "\\t" };
+
+function quote(s: string): string {
+  return `"${s.replace(/[\\"\u0000-\u001f]/g, (c) => ESCAPES[c] ?? `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`)}"`;
+}
+
 export function toonValue(value: unknown): string {
-  if (value === null || value === undefined) return "";
-  // Live stores most values as 32-bit floats, which arrive as doubles such as
-  // 0.8500000238418579; 7 significant digits is all a float32 holds.
-  if (typeof value === "number" && !Number.isInteger(value)) return String(Number(value.toPrecision(7)));
+  if (value === null || value === undefined) return "null";
+  if (typeof value === "number") {
+    if (!Number.isFinite(value)) return "null";
+    // Live stores most values as 32-bit floats, which arrive as doubles such as
+    // 0.8500000238418579; 7 significant digits is all a float32 holds.
+    return String(Number.isInteger(value) ? value : Number(value.toPrecision(7)));
+  }
   const s = String(value);
-  if (s === "") return '""';
-  if (!/[,"\r\n\\]/.test(s)) return s;
-  const escaped = s
-    .replace(/\\/g, "\\\\")
-    .replace(/"/g, '""')
-    .replace(/\r/g, "\\r")
-    .replace(/\n/g, "\\n");
-  return '"' + escaped + '"';
+  if (typeof value === "boolean") return s;
+  return READS_AS_OTHER_TYPE.test(s) || READS_AS_STRUCTURE.test(s) ? quote(s) : s;
 }
 
-export interface ListOptions {
-  /** Total collection size when rows are a subset; renders "N of M total". */
-  total?: number;
+function toonKey(key: string): string {
+  return /^[A-Za-z_][A-Za-z0-9_.]*$/.test(key) ? key : quote(key);
 }
 
-export function emitList(
-  name: string,
-  rows: Array<Record<string, unknown>>,
-  fields: string[],
-  opts: ListOptions = {},
-): string {
-  const count =
-    opts.total !== undefined && opts.total !== rows.length
-      ? `${rows.length} of ${opts.total} total`
-      : String(rows.length);
-  const header = `${name}[${count}]{${fields.join(",")}}:`;
+export function emitList(name: string, rows: Array<Record<string, unknown>>, fields: string[]): string {
+  const header = `${toonKey(name)}[${rows.length}]{${fields.map(toonKey).join(",")}}:`;
   const lines = rows.map(
     (row) => "  " + fields.map((f) => toonValue(row[f])).join(","),
   );
@@ -56,6 +46,12 @@ export function emitBlock(name: string, lines: string[]): string {
   return [`${name}[${lines.length}]:`, ...lines.map((l) => "  " + l)].join("\n");
 }
 
+/** `key: value` lines; an array of plain values becomes `key[N]: a,b`. */
 export function emitKV(pairs: Array<[string, unknown]>): string {
-  return pairs.map(([k, v]) => `${k}: ${toonValue(v)}`.trimEnd()).join("\n");
+  return pairs
+    .map(([k, v]) => {
+      if (!Array.isArray(v)) return `${toonKey(k)}: ${toonValue(v)}`;
+      return v.length === 0 ? `${toonKey(k)}: []` : `${toonKey(k)}[${v.length}]: ${v.map(toonValue).join(",")}`;
+    })
+    .join("\n");
 }

@@ -3,7 +3,7 @@
 // get_browser_item, ...). `commands` lists what the running script accepts.
 
 import type { CommandModule } from "../cli/router.js";
-import { OUTPUT_FLAGS, parseOutputFlags } from "../cli/flags.js";
+import { FIELDS_FLAG, OUTPUT_FLAGS, parseOutputFlags } from "../cli/flags.js";
 import { LiveCommandError, sendOnce } from "../ableton/client.js";
 import { parseValue } from "../ableton/values.js";
 import { UsageError } from "../output/errors.js";
@@ -20,6 +20,7 @@ export const call: CommandModule = {
     flags: [
       { name: "params", type: "string", description: "JSON object of command params" },
       { name: "writes", type: "boolean", description: "the command changes Live: wait up to 15 s instead of 10 s" },
+      FIELDS_FLAG,
       ...OUTPUT_FLAGS,
     ],
     examples: ["ableton-axi call get_session_info", `ableton-axi call inspect_rack --params '{"track_index":0,"device_index":0}'`],

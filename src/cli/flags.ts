@@ -1,5 +1,5 @@
-// Output-shaping flags shared by every Live command: field selection,
-// full-text expansion, a --json escape hatch and a --quiet mode.
+// Output-shaping flags for Live commands: column selection for the ones that
+// answer with rows, and full text, raw JSON and quiet modes for all.
 
 import type { FlagSpec } from "./spec.js";
 import type { Parsed } from "./args.js";
@@ -28,7 +28,7 @@ export const QUIET_FLAG: FlagSpec = {
   description: "suppress the trailing next-step hints",
 };
 
-export const OUTPUT_FLAGS: FlagSpec[] = [FIELDS_FLAG, FULL_FLAG, JSON_FLAG, QUIET_FLAG];
+export const OUTPUT_FLAGS: FlagSpec[] = [FULL_FLAG, JSON_FLAG, QUIET_FLAG];
 
 export interface OutputOptions {
   fields?: string[];

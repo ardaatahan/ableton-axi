@@ -1,6 +1,6 @@
 // Rules for the compact note form `pitch:start:duration[:velocity]` that
-// `clip add-notes` accepts. Source: the brief's job "add a clip with notes",
-// with the ranges add_notes_to_clip documents in ableton-mcp (pitch 0..127,
+// `clip add-notes` accepts, with the ranges add_notes_to_clip documents in
+// ableton-mcp (pitch 0..127,
 // start >= 0, duration > 0, velocity 0..127; nothing is clamped).
 //
 // Rule 1: every note written with values inside those ranges reaches Live as
@@ -13,22 +13,10 @@
 import { describe, expect, it } from "vitest";
 import { parseNote } from "../src/ableton/values.js";
 import { UsageError } from "../src/output/errors.js";
+import { rng } from "./support/random.js";
 
 const SEED = 0x5eed_ab1e;
 const CASES = 5_000;
-
-// mulberry32, a public-domain 32-bit PRNG: the same seed gives the same
-// cases on every machine and Node version.
-function rng(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 type Rand = () => number;
 const pick = <T>(r: Rand, xs: readonly T[]): T => xs[Math.floor(r() * xs.length)]!;

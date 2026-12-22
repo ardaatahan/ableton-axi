@@ -5,9 +5,9 @@
 
 import type { LiveCommand, ParamSpec } from "./define.js";
 import { NOTE_SYNTAX, parseNote, parseValue } from "../ableton/values.js";
-import { UsageError } from "../output/errors.js";
+import { AxiError, UsageError } from "../output/errors.js";
 import { emitKV, print } from "../output/toon.js";
-import { renderObject } from "../output/shape.js";
+import { checkFields, renderObject } from "../output/shape.js";
 import { SCRIPT_VERSION } from "../ableton/client.js";
 import {
   renderBrowserTree,
@@ -18,6 +18,7 @@ import {
   renderSessionInfo,
   renderTrackInfo,
   renderTracksOverview,
+  table,
 } from "./render.js";
 
 const TRACK: ParamSpec = { key: "track_index", label: "track", type: "int", positional: true, description: "track index (0-based)" };
@@ -41,6 +42,7 @@ export const LIVE_COMMANDS: LiveCommand[] = [
     name: "session info",
     summary: "Tempo, signature, track counts, transport and master state",
     mcpTool: "get_session_info",
+    rows: false,
     remote: "get_session_info",
     params: [],
     examples: ["ableton-axi session info"],
@@ -62,6 +64,7 @@ export const LIVE_COMMANDS: LiveCommand[] = [
     name: "session script",
     summary: "Remote Script version and capabilities (the handshake)",
     mcpTool: "get_remote_script_info",
+    rows: false,
     remote: "get_script_info",
     params: [],
     examples: ["ableton-axi session script"],
@@ -70,7 +73,7 @@ export const LIVE_COMMANDS: LiveCommand[] = [
       const head: Array<[string, unknown]> = Object.entries(r ?? {}).filter(([k, v]) => k !== "capabilities" && v !== null && v !== undefined);
       head.push(["expected_version", SCRIPT_VERSION], ["up_to_date", String(r?.script_version) === SCRIPT_VERSION]);
       print(emitKV(head));
-      print(ctx.out.full ? `capabilities: ${caps.join(", ")}` : `capabilities: ${caps.length} commands (--full lists them)`);
+      print(emitKV([["capabilities", ctx.out.full ? caps : `${caps.length} commands (--full lists them)`]]));
     },
     next: () => ["ableton-axi call <command> --params '{...}'"],
   },
@@ -108,6 +111,7 @@ export const LIVE_COMMANDS: LiveCommand[] = [
     name: "transport get",
     summary: "Transport and song settings (metronome, groove, swing, key, loop)",
     mcpTool: "get_transport",
+    rows: false,
     remote: "get_transport",
     params: [],
     examples: ["ableton-axi transport get"],
@@ -219,6 +223,7 @@ export const LIVE_COMMANDS: LiveCommand[] = [
     name: "track identity",
     summary: "Opaque track (and slot/clip) identities needed by guarded writes",
     mcpTool: "get_target_identity",
+    rows: false,
     remote: "get_target_identity",
     params: [{ ...TRACK, optional: true, description: "track index (default 0)" }, TRACK_TYPE, { key: "clip_index", flag: "slot", type: "int", description: "also return this slot's and its clip's identity" }],
     examples: ["ableton-axi track identity 0 --slot 0"],
@@ -432,13 +437,13 @@ export const LIVE_COMMANDS: LiveCommand[] = [
     examples: ["ableton-axi device load-drum-kit 0 '<rack uri>' drums/acoustic"],
     execute: async (client, p) => {
       const rack = (await client.send("load_browser_item", { track_index: p["track_index"], item_uri: p["rack_uri"] }, { writes: true })) as any;
-      if (!rack?.loaded) throw new UsageError(`Live did not load the drum rack '${p["rack_uri"]}'`, "find a rack URI with 'ableton-axi browser search \"drum rack\"'");
+      if (!rack?.loaded) throw new AxiError(`Live did not load the drum rack '${p["rack_uri"]}'`, "find a rack URI with 'ableton-axi browser search \"drum rack\"'");
       const kits = (await client.send("get_browser_items_at_path", { path: p["kit_path"] })) as any;
-      if (kits?.error) throw new UsageError(`loaded the drum rack but found no kits: ${kits.error}`);
+      if (kits?.error) throw new AxiError(`loaded the drum rack but found no kits: ${kits.error}`, "list the kit folders with 'ableton-axi browser tree --category drums'");
       // A kit folder such as 'drums' lists the empty Drum Rack first; loading it
       // again adds no kit and Live never reports the load as finished.
       const kit = (Array.isArray(kits?.items) ? kits.items : []).find((i: any) => i.is_loadable && i.uri !== p["rack_uri"]);
-      if (!kit) throw new UsageError(`loaded the drum rack but no loadable kit is at '${p["kit_path"]}'`, `list it with 'ableton-axi browser items ${p["kit_path"]}'`);
+      if (!kit) throw new AxiError(`loaded the drum rack but no loadable kit is at '${p["kit_path"]}'`, `list it with 'ableton-axi browser items ${p["kit_path"]}'`);
       await client.send("load_browser_item", { track_index: p["track_index"], item_uri: kit.uri }, { writes: true });
       return { rack_loaded: true, kit: kit.name, kit_uri: kit.uri, track_index: p["track_index"] };
     },
@@ -532,6 +537,7 @@ export const LIVE_COMMANDS: LiveCommand[] = [
     name: "device simpler",
     summary: "Read a Simpler's voices, retrigger and playback mode",
     mcpTool: "get_simpler",
+    rows: false,
     remote: "get_simpler",
     params: [{ ...TRACK, optional: true, description: "track index (default 0)" }, TRACK_TYPE, ...DEVICE_SELECTOR.slice(0, 2)],
     examples: ["ableton-axi device simpler 0 --device-path 0"],
@@ -560,6 +566,7 @@ export const LIVE_COMMANDS: LiveCommand[] = [
     name: "browser tree",
     summary: "Folders of Live's browser, by category",
     mcpTool: "get_browser_tree",
+    rows: false,
     remote: "get_browser_tree",
     params: [{ key: "category_type", flag: "category", type: "string", values: ["all", "instruments", "sounds", "drums", "audio_effects", "midi_effects"], description: "which categories (default all)" }],
     extraParams: (parsed) => (parsed.flags["category"] ? {} : { category_type: "all" }),
@@ -675,8 +682,12 @@ export const LIVE_COMMANDS: LiveCommand[] = [
     params: [{ key: "limit", type: "int", description: "max tracks/scenes, 1..128" }],
     examples: ["ableton-axi structure get"],
     render: (r: any, ctx) => {
-      renderNamedList("tracks", ["track_index", "name", "target_id"])({ tracks: r?.tracks ?? [] }, ctx);
-      renderNamedList("scenes", ["scene_index", "name", "target_id"])({ scenes: r?.scenes ?? [], ...(r?.truncated ? { truncated: true } : {}) }, ctx);
+      const tracks = r?.tracks ?? [];
+      const scenes = r?.scenes ?? [];
+      checkFields(ctx.out.fields, [tracks, scenes]);
+      if (r?.truncated) print(emitKV([["truncated", true]]));
+      table("tracks", tracks, ctx, ["track_index", "name", "target_id"], { empty: "tracks" });
+      table("scenes", scenes, ctx, ["scene_index", "name", "target_id"], { empty: "scenes" });
     },
   },
   {

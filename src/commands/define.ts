@@ -5,7 +5,7 @@
 import type { CommandModule } from "../cli/router.js";
 import type { ArgSpec, FlagSpec } from "../cli/spec.js";
 import type { Parsed } from "../cli/args.js";
-import { OUTPUT_FLAGS, parseOutputFlags, type OutputOptions } from "../cli/flags.js";
+import { FIELDS_FLAG, OUTPUT_FLAGS, parseOutputFlags, type OutputOptions } from "../cli/flags.js";
 import { AbletonClient, LiveCommandError } from "../ableton/client.js";
 import { parseValue, type ParamType } from "../ableton/values.js";
 import { UsageError } from "../output/errors.js";
@@ -44,6 +44,8 @@ export interface LiveCommand {
   params: ParamSpec[];
   examples: string[];
   writes?: boolean;
+  /** False for a read that answers with one record: it takes no --fields. */
+  rows?: boolean;
   /** Extra arguments with their own parsing (e.g. variadic notes). */
   extraArgs?: ArgSpec[];
   extraFlags?: FlagSpec[];
@@ -132,7 +134,11 @@ export function toModule(def: LiveCommand): CommandModule {
   const flags: FlagSpec[] = def.params
     .filter((p) => !p.positional)
     .map((p) => ({ name: flagName(p), type: "string" as const, values: p.values ?? (p.type === "bool" ? ["true", "false"] : undefined), description: p.description }));
-  flags.push(...(def.extraFlags ?? []), ...OUTPUT_FLAGS);
+  flags.push(...(def.extraFlags ?? []));
+  // A write never takes --fields: a wrong column is only found in Live's
+  // answer, and by then a usage error would hide that the change was made.
+  if (!def.writes && def.rows !== false) flags.push(FIELDS_FLAG);
+  flags.push(...OUTPUT_FLAGS);
 
   return {
     spec: { name: def.name, summary: def.summary, args, flags, examples: def.examples },
